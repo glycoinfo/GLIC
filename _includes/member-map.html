@@ -1,0 +1,102 @@
+{%- comment -%}
+  World map of where GLIC members are, shaded by how many are in each country. Use it with:
+    {% include member-map.html people=site.data.members caption="..." %}
+  "people" is a list from _data/members.yml (name, institution, country, ...); the About page passes
+  everyone in the file, board members included.
+
+  The shading is done here when the site is built, so it shows even without JavaScript. The script
+  adds the pop-up (country, number of members, names and institutions) on hover, tap or keyboard focus.
+  The same information is in the list on the page, which is what screen readers and printouts rely on.
+  Colours: assets/css/style.scss ("Member map"). Outlines: _includes/world-map.svg (see _tools/).
+{%- endcomment -%}
+{%- assign groups = include.people | group_by: "country" -%}
+{%- capture map -%}{% include world-map.svg %}{%- endcapture -%}
+{%- for group in groups -%}
+  {%- assign n = group.size -%}
+  {%- if n >= 6 %}{% assign step = 4 %}{% elsif n >= 3 %}{% assign step = 3 %}{% elsif n == 2 %}{% assign step = 2 %}{% else %}{% assign step = 1 %}{% endif -%}
+  {%- assign country = site.data.countries[group.name] | default: group.name -%}
+  {%- capture label -%}{{ country }}: {{ n }} {% if n == 1 %}member{% else %}members{% endif %}. {% for p in group.items %}{{ p.name }}, {{ p.institution }}{% unless forloop.last %}; {% endunless %}{% endfor %}{%- endcapture -%}
+  {%- capture find -%}data-country="{{ group.name }}"{%- endcapture -%}
+  {%- capture replacement -%}data-country="{{ group.name }}" data-name="{{ country | escape }}" class="member-map__step-{{ step }}" tabindex="0" role="img" aria-label="{{ label | escape }}"{%- endcapture -%}
+  {%- assign map = map | replace: find, replacement -%}
+{%- endfor %}
+<figure class="member-map">
+  {{ map }}
+  <figcaption>
+    <div class="member-map__legend" aria-hidden="true">
+      <span class="member-map__legend-title">Members per country</span>
+      <span><i class="member-map__swatch member-map__step-1"></i>1</span>
+      <span><i class="member-map__swatch member-map__step-2"></i>2</span>
+      <span><i class="member-map__swatch member-map__step-3"></i>3–5</span>
+      <span><i class="member-map__swatch member-map__step-4"></i>6 or more</span>
+    </div>
+    <p>{{ include.caption }} <span class="member-map__hint" hidden>Hover over, tap or tab to a shaded country to see who is there.</span> Map: <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
+  </figcaption>
+  <div class="member-map__tooltip" aria-hidden="true" hidden></div>
+  <script type="application/json" class="member-map__data">{{ groups | jsonify }}</script>
+</figure>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var figure = document.querySelector("figure.member-map");
+    if (!figure) return;
+    var tooltip = figure.querySelector(".member-map__tooltip");
+    var byCountry = {};
+    JSON.parse(figure.querySelector(".member-map__data").textContent).forEach(function (group) {
+      byCountry[group.name] = group.items;
+    });
+
+    function fill(country) {
+      var people = byCountry[country.getAttribute("data-country")] || [];
+      tooltip.textContent = "";
+      var heading = document.createElement("strong");
+      heading.textContent = country.getAttribute("data-name");
+      var count = document.createElement("span");
+      count.className = "member-map__count";
+      count.textContent = people.length + (people.length === 1 ? " member" : " members");
+      var list = document.createElement("ul");
+      people.forEach(function (p) {
+        var item = document.createElement("li");
+        var name = document.createElement("span");
+        name.className = "member-map__name";
+        name.textContent = p.name;
+        item.appendChild(name);
+        item.appendChild(document.createTextNode(p.institution));
+        list.appendChild(item);
+      });
+      tooltip.append(heading, count, list);
+    }
+
+    // Place the pop-up next to a point (in page pixels), kept inside the map's width.
+    function show(country, x, y) {
+      fill(country);
+      tooltip.hidden = false;
+      var box = figure.getBoundingClientRect();
+      var left = x - box.left + 14;
+      var top = y - box.top + 14;
+      if (left + tooltip.offsetWidth > box.width) left = Math.max(0, x - box.left - tooltip.offsetWidth - 14);
+      tooltip.style.left = left + "px";
+      tooltip.style.top = top + "px";
+    }
+
+    function hide() { tooltip.hidden = true; }
+
+    var countries = figure.querySelectorAll("path[tabindex]");
+    countries.forEach(function (country) {
+      country.addEventListener("pointermove", function (e) { show(country, e.clientX, e.clientY); });
+      country.addEventListener("pointerdown", function (e) { show(country, e.clientX, e.clientY); });
+      // On touch screens the pop-up stays until the next tap elsewhere.
+      country.addEventListener("pointerleave", function (e) { if (e.pointerType !== "touch") hide(); });
+      country.addEventListener("focus", function () {
+        if (country.matches(":hover")) return;
+        var r = country.getBoundingClientRect();
+        show(country, r.left + r.width / 2, r.top + r.height / 2);
+      });
+      country.addEventListener("blur", hide);
+    });
+    figure.addEventListener("pointerdown", function (e) {
+      if (!e.target.closest || !e.target.closest("path[tabindex]")) hide();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+    figure.querySelector(".member-map__hint").hidden = false;
+  });
+</script>

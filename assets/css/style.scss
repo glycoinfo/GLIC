@@ -312,3 +312,121 @@ input:focus-visible {
 .main-content [hidden] {
   display: none !important;
 }
+
+// Member map on the About page (see _includes/member-map.html).
+// Countries are shaded by the number of members there, light to dark in one blue hue built around the
+// Okabe-Ito blue (step 3). The steps differ clearly in lightness (OKLCH L about 0.11 apart), so they
+// stay distinguishable with colour-vision deficiencies, and the lightest step is at least 2:1 against
+// white. Checked with the dataviz ordinal-ramp validator; re-check if you change them.
+$map-step-1: #71b9f2;  // 1 member
+$map-step-2: #3a95d7;  // 2 members
+$map-step-3: #0072b2;  // 3-5 members (Okabe-Ito blue)
+$map-step-4: #035180;  // 6 or more
+$map-land: #dfe3e8;    // countries with no members listed
+
+.member-map {
+  position: relative;
+  margin: 1.5rem 0 1rem;
+
+  figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: $glic-muted;
+
+    p {
+      margin: 0.5rem 0 0;
+    }
+  }
+}
+
+.member-map__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  path {
+    fill: $map-land;
+    stroke: #fff;
+    stroke-width: 0.5;
+    stroke-linejoin: round;
+  }
+
+  path[tabindex] {
+    cursor: pointer;
+
+    &:hover,
+    &:focus {
+      stroke: $glic-navy;
+      stroke-width: 1.5;
+      outline: none;
+    }
+  }
+}
+
+.member-map__step-1 { fill: $map-step-1 !important; background-color: $map-step-1; }
+.member-map__step-2 { fill: $map-step-2 !important; background-color: $map-step-2; }
+.member-map__step-3 { fill: $map-step-3 !important; background-color: $map-step-3; }
+.member-map__step-4 { fill: $map-step-4 !important; background-color: $map-step-4; }
+
+.member-map__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1rem;
+  color: $glic-text;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+}
+
+.member-map__legend-title {
+  font-weight: bold;
+}
+
+.member-map__swatch {
+  display: inline-block;
+  width: 1.1rem;
+  height: 0.8rem;
+  border-radius: 2px;
+}
+
+.member-map__tooltip {
+  position: absolute;
+  z-index: 2;
+  max-width: 18rem;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: $glic-text;
+  background-color: #fff;
+  border: solid 1px $glic-border;
+  border-radius: 0.3rem;
+  box-shadow: 0 2px 8px rgba(11, 61, 110, 0.18);
+  pointer-events: none;
+
+  strong {
+    display: block;
+    color: $glic-heading;
+  }
+
+  ul {
+    margin: 0.4rem 0 0;
+    padding-left: 1rem;
+  }
+
+  li {
+    margin: 0.2rem 0;
+  }
+}
+
+.member-map__count {
+  color: $glic-muted;
+}
+
+.member-map__name {
+  display: block;
+  font-weight: bold;
+}
