@@ -65,7 +65,7 @@ Desktop software for processing, annotating and comparing glycomics mass spectro
 | **Use case** | Annotating glycomics MS data with glycan structures and fragments |
 | **Data** | MS |
 | **Type** | Standalone Software |
-| **Access** | <http://www.grits-toolbox.org> |
+| **Access** | The website is no longer available (checked 22 November 2026). The software is on [GitHub](https://github.com/GritsToolbox). |
 | **Source code** | <https://github.com/GritsToolbox> |
 | **License** | none |
 | **Status** | stable, continues development |

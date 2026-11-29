@@ -18,4 +18,4 @@
 
 * [Symbol Nomenclature for Glycans (SNFG)](https://www.ncbi.nlm.nih.gov/glycans/snfg.html)
 
-* [Consortium for Functional Glycomics (CFG)](http://www.functionalglycomics.org/static/consortium/Nomenclature.shtml)
+* Consortium for Functional Glycomics (CFG) symbol nomenclature: replaced by SNFG above. The original CFG page is no longer available (checked 22 November 2026).

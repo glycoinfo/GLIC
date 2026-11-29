@@ -69,23 +69,6 @@ The international glycan repository where users can register structures and obta
 Glycan database developers can become "GlyTouCan Partners" to link their data with GlyTouCan automatically.
 More advanced search functionality is available from GlyCosmos at https://glycosmos.org.
 
-### GlycomeDB
-
-Meta-database that combines the glycan structures of several databases into one consistent representation.
-
-| **Use case** | Finding a glycan structure across several databases |
-| **Data** | structure, databases references, species annotation |
-| **Search options** | structure search, sub-structure search, similarity search, maximum common substructure search, species search |
-| **Access** | <http://www.glycome-db.org> |
-| **Source code** | on request |
-| **License** | None |
-| **Status** | stable, maintained |
-| **Funding** | Not specified |
-| **Future plans** | Not specified |
-| **Contact** | Rene Ranzinger: <rene@ccrc.uga.edu> |
-
-Meta database that integrates the structures from several glycomics databases (CFG, KEGG, GLYCOSCIENCES.de, GlycoBase, JCGGDB, BCSDB, PDB, GlycO and Carbbank) into one consistent sequence representation and creating a unique index of all structures present in the integrated database. Species annotations from the other databases are retrieved as well and integrated using the NCBI Taxonomy. Each structure in GlycomeDB is linked back to the original database allowing finding and browsing all occurrences of a structure in multiple databases.
-
 ### UniCarbKB
 
 Curated knowledgebase of glycan structures on glycoproteins, including site-specific attachment information.
@@ -132,7 +115,7 @@ Curated database of glycans bound by lectins and adhesins of human pathogens.
 | **Data** | structure, pathogenic lectin/adhesin, protein-carbohydrate interactions, cross-references, binding annotation, tissue, disease, symptoms, methods |
 | **Search options** | species search, lectin search, ligand search, tissue search, disease search, multi-criteria search |
 | **Access** | <http://sugarbind.expasy.org> |
-| **Source code** | <https://bitbucket.org/sib-pig/sugarbind> |
+| **Source code** | No longer available (the Bitbucket repository was removed; checked 22 November 2026) |
 | **License** | CC |
 | **Status** | stable, maintained |
 | **Funding** | SIB Swiss Institute of Bioinformatics + Swiss National Fund |
@@ -235,3 +218,24 @@ Carbohydrate database of structures, chemical synthesis, NMR spectra, 3D structu
 | **Contact** | Issaku Yamada: <yamadaissaku@gmail.com> |
 
 GlycoNAVI is the Carbohydrate database to support carbohydrate research. Contains glycan structures, chemical synthesis, anomeric isomer proportion, NMR spectra, activity, 3D-structures, and carbohydrate-protein interaction extracted from literatures.
+
+## Past resources
+
+These resources are no longer online. They are kept here because they are cited in the literature and their data or ideas live on in other resources.
+
+### GlycomeDB
+
+Meta-database that combines the glycan structures of several databases into one consistent representation.
+
+| **Use case** | Finding a glycan structure across several databases |
+| **Data** | structure, databases references, species annotation |
+| **Search options** | structure search, sub-structure search, similarity search, maximum common substructure search, species search |
+| **Access** | No longer online (checked 22 November 2026). Its structures are now in [GlyTouCan](#glytoucan). |
+| **Source code** | on request |
+| **License** | None |
+| **Status** | retired, data integrated into GlyTouCan |
+| **Funding** | Not specified |
+| **Future plans** | Not specified |
+| **Contact** | Rene Ranzinger: <rene@ccrc.uga.edu> |
+
+Meta database that integrates the structures from several glycomics databases (CFG, KEGG, GLYCOSCIENCES.de, GlycoBase, JCGGDB, BCSDB, PDB, GlycO and Carbbank) into one consistent sequence representation and creating a unique index of all structures present in the integrated database. Species annotations from the other databases are retrieved as well and integrated using the NCBI Taxonomy. Each structure in GlycomeDB is linked back to the original database allowing finding and browsing all occurrences of a structure in multiple databases.
