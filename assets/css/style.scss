@@ -131,6 +131,20 @@ input:focus-visible {
   li {
     break-inside: avoid;
   }
+
+  // Topics (## headings) are the top level; their entries (### headings) are listed under them.
+  > li {
+    margin-bottom: 0.75rem;
+
+    > a {
+      font-weight: bold;
+    }
+  }
+
+  ul {
+    margin: 0.25rem 0 0;
+    padding-left: 1.25rem;
+  }
 }
 
 // On pages with a contents list, separate entries with a thin rule (replaces the old <br> spacers).
@@ -138,6 +152,13 @@ input:focus-visible {
   margin-top: 2.5rem;
   padding-top: 1.5rem;
   border-top: solid 1px $glic-border;
+}
+
+// Topic headings on those pages (e.g. "NMR spectroscopy"): a heavier rule above each group of entries.
+.main-content:has(#markdown-toc) h2:not(.no_toc) {
+  margin-top: 3.5rem;
+  padding-top: 1rem;
+  border-top: solid 3px $glic-blue;
 }
 
 // Embedded Google Form (Requests) and spreadsheet (Wish List): never wider than the screen.

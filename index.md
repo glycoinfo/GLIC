@@ -20,6 +20,7 @@ Find computational resources for analysing, modelling and visualising glycoscien
 * [Software](software/index.md)
 * [Databases](database/index.md)
 * [GLIC RDF endpoint](rdf/index.md)
+* [GLYCOMICS@Expasy](https://glycoproteome.expasy.org/glycomics-expasy/), a wider catalogue of glycoscience resources
 
 </section>
 

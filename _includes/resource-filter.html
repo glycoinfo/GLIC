@@ -1,9 +1,10 @@
 {%- comment -%}
   "Filter this list" box for the Software and Databases pages. Add it to a page with:
     {% include resource-filter.html %}
-  Each "###" heading on the page is one entry. Typing hides the entries (and their links in the contents
-  list) whose name, summary and key-facts table do not contain every typed word. Without JavaScript the box
-  stays hidden and every entry is shown as usual.
+  Each "###" heading on the page is one entry, and each "##" heading above entries is a topic. Typing hides the
+  entries (and their links in the contents list) whose name, summary and key-facts table do not contain every
+  typed word, and hides a topic when none of its entries match. Without JavaScript the box stays hidden and
+  every entry is shown as usual.
 {%- endcomment -%}
 <div class="resource-filter" id="resource-filter" hidden>
   <label for="resource-filter-input">Filter this list</label>
@@ -18,26 +19,46 @@
     var main = document.querySelector(".main-content");
     if (!box || !main) return;
 
-    // Group each ### heading with everything after it, up to the next heading or the footer.
+    function tocItemFor(heading) {
+      var link = main.querySelector('#markdown-toc a[href="#' + heading.id + '"]');
+      return link && link.parentElement;
+    }
+
+    // Walk the page in order: a ## heading starts a topic, a ### heading starts an entry, and every other
+    // element belongs to the entry (or, before the first entry, to the topic's introduction).
+    var topics = [];
     var entries = [];
-    main.querySelectorAll("h3[id]").forEach(function (heading) {
-      var parts = [heading];
-      var text = heading.textContent;
-      var searched = 0;
-      for (var el = heading.nextElementSibling; el && !/^(H2|H3|FOOTER)$/.test(el.tagName); el = el.nextElementSibling) {
-        parts.push(el);
+    var topic = null;
+    var entry = null;
+    for (var el = main.firstElementChild; el && el.tagName !== "FOOTER"; el = el.nextElementSibling) {
+      if (el.tagName === "H2" && el.id) {
+        topic = { parts: [el], entries: [], tocItem: tocItemFor(el) };
+        topics.push(topic);
+        entry = null;
+      } else if (el.tagName === "H3" && el.id) {
+        entry = { parts: [el], text: el.textContent, searched: 0, tocItem: tocItemFor(el) };
+        entries.push(entry);
+        if (topic) topic.entries.push(entry);
+      } else if (entry) {
+        entry.parts.push(el);
         // Search the summary paragraph and the key-facts table, not the long description.
-        if (searched < 2 && (el.tagName === "P" || el.tagName === "TABLE")) {
-          text += " " + el.textContent;
-          searched++;
+        if (entry.searched < 2 && (el.tagName === "P" || el.tagName === "TABLE")) {
+          entry.text += " " + el.textContent;
+          entry.searched++;
         }
+      } else if (topic) {
+        topic.parts.push(el);
       }
-      var tocLink = main.querySelector('#markdown-toc a[href="#' + heading.id + '"]');
-      entries.push({ parts: parts, text: text.toLowerCase(), tocItem: tocLink && tocLink.parentElement });
-    });
+    }
     if (!entries.length) return;
+    entries.forEach(function (e) { e.text = e.text.toLowerCase(); });
 
     function escapeRegExp(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+    function setHidden(item, hidden) {
+      item.parts.forEach(function (el) { el.hidden = hidden; });
+      if (item.tocItem) item.tocItem.hidden = hidden;
+    }
 
     function update() {
       // Every typed word must match the start of a word, so "MS" does not match "systems".
@@ -45,11 +66,15 @@
         return new RegExp("(^|[^a-z0-9])" + escapeRegExp(word));
       });
       var shown = 0;
-      entries.forEach(function (entry) {
-        var match = patterns.every(function (p) { return p.test(entry.text); });
-        entry.parts.forEach(function (el) { el.hidden = !match; });
-        if (entry.tocItem) entry.tocItem.hidden = !match;
-        if (match) shown++;
+      entries.forEach(function (e) {
+        e.match = patterns.every(function (p) { return p.test(e.text); });
+        setHidden(e, !e.match);
+        if (e.match) shown++;
+      });
+      // Hide a topic heading and its introduction when none of its entries match. The page title is a ##
+      // heading with no entries (it holds this box), so it is never hidden.
+      topics.forEach(function (t) {
+        if (t.entries.length) setHidden(t, !t.entries.some(function (e) { return e.match; }));
       });
       status.textContent = patterns.length ? "Showing " + shown + " of " + entries.length + " entries." : "";
     }

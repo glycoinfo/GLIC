@@ -1,4 +1,7 @@
 ## Software Tools
+{:.no_toc}
+
+GLIC lists software and databases contributed by its community, grouped by topic. For a wider catalogue of glycoscience resources, see [GLYCOMICS@Expasy](https://glycoproteome.expasy.org/glycomics-expasy/) from the SIB Swiss Institute of Bioinformatics.
 
 Details such as status, license and future plans were recorded when each entry was added and may have changed since. GLIC has not recently re-checked them, so please confirm them on each resource's own website.
 
@@ -6,9 +9,13 @@ To suggest a new resource or a correction, see [how to contribute](https://githu
 
 {% include resource-filter.html %}
 
-{::options toc_levels="3" /}
+{::options toc_levels="2..3" /}
 * TOC
 {:toc}
+
+## Drawing and naming glycans
+
+Draw glycan structures, make SNFG figures and convert between notations.
 
 ### SNFG Legend Generator
 
@@ -58,6 +65,27 @@ CSDB hosts an online glycan builder to generate glycan illustrations, notation r
 - import from CSDB Linear and GlycoCT notations;
 - available on the web or as a module for usage in your project.
 
+### GlycoGlyph
+
+Web tool to draw glycans in SNFG format and name them in CFG linear nomenclature and GlycoCT.
+
+| **Use case** | Drawing and naming glycan structures |
+| **Data** | None |
+| **Type** | Web-based Software |
+| **Access** | <https://www.glycotoolkit.com/GlycoGlyph> |
+| **Source code** | <https://github.com/akulmehta/GlycoGlyphPublic/> |
+| **License** | MIT |
+| **Status** | Stable, version 1.0.1 |
+| **Developers** | Akul Y. Mehta |
+| **Funding** | NIH |
+| **Contact** | Akul Y. Mehta: <aymehta@bidmc.harvard.edu> <br> Richard D. Cummings <rcummin1@bidmc.harvard.edu> |
+
+GlycoGlyph is an open source web-based glycan drawing and naming tool which is completely driven by JavaScript. Glycans can be drawn using a graphical user interface or using names written in CFG linear nomenclature (modified IUPAC condensed linear nomenclature). The structures are drawn as per SNFG specifications with capabilities for size adjustments and can be saved as vector graphic (SVG) files. The tool also produces the CFG name and GlycoCT. The GlycoCT can in-turn be used to retrieve the GlyTouCan accession number directly from the application.
+
+## Mass spectrometry and glycan sequencing
+
+Annotate glycomics and glycoproteomics mass spectrometry data, and plan enzymatic digestions.
+
 ### GRITS Toolbox
 
 Desktop software for processing, annotating and comparing glycomics mass spectrometry data.
@@ -74,6 +102,72 @@ Desktop software for processing, annotating and comparing glycomics mass spectro
 | **Contact** | Rene Ranzinger: <rene@ccrc.uga.edu> |
 
 GRITS Toolbox is a glycomics MS data processing software. The software allows not just to load, visualize and browser glycomics MS data but also to annotate the data with glycan structures and their fragments. Automatic annotated data can be manually evaluated, changed and exported to Excel. In addition side by side comparison of the different experiment for the study of glycosylation changes and glycosylation expression changes can be performed as well. In addition the software also captures and manages meta data such as sample description and description of the performed experiment.
+
+### GlycReSoft  (1)
+
+Assigns site-specific glycosylation from bottom-up LC-MS data.
+
+| **Use case** | Glycomics and glycoproteomics LC-MS data analysis |
+| **Data** | Spectrometry data |
+| **Type** | Stand-alone and Web application |
+| **Access** | <https://github.com/GlycReSoft2> |
+| **License** | Tentatively Apache2, but always free for academic use |
+| **Status** | Available, Under Development |
+| **Funding** | Not specified |
+| **Future plans** | Not specified |
+| **Contact** | Joseph Zaia: <jzaia@bu.edu> |
+
+GlyReSoft is a modular software tool for assigning site specific glycosylation from bottom-up mass spectrometry data sets.  The tool accepts LC-MS data from any vendor converted into public data formats and contains modules for following tasks:
+
+  *  Assigning and scoring glycomics LC-MS profiling data.
+
+  *  Calculating glycopeptide search space size informed by glycomics and proteomics information.
+
+  *  Assigning and scoring glycan and glycopeptide MS and tandem mass spectra.
+
+  *  Calculating false discovery rates from glycopeptide search spaces constructed using glycomics and proteomics data.
+
+References:
+Maxwell, E., Tan, Y., Tan, Y., Hu, H., Benson, G., Aizikov, K., Conley, S., Staples, G. O., Slysz, G. W., Smith, R. D., and Zaia, J. (2012) GlycReSoft:A Software Package for Automated Recognition of Glycans from LC/MS Data. PLoS ONE 7, e45474
+
+### HS-SEQ (2)
+
+Sequences glycosaminoglycan saccharides from ExD tandem mass spectra.
+
+| **Use case** | Glycosaminoglycan sequencing by mass spectrometry |
+| **Data** | Not specified |
+| **Type** | Stand-alone |
+| **Access** | <https://github.com/hh1985/glycan-pipeline> |
+| **License** | Not specified |
+| **Status** | Not specified |
+| **Funding** | Not specified |
+| **Future plans** | Not specified |
+| **Contact** | Joseph Zaia: <jzaia@bu.edu> |
+
+HS-SEQ is a comprehensive algorithm for sequencing of glycosaminoglycan saccharides from activated electron dissociation (ExD) tandem mass spectra. ExD methods encompass ion electron detachment dissociation (EDD) and negative electron transfer dissociation (nETD).
+
+References:
+Hu, H., Huang, Y., Mao, Y., Yu, X., Xu, Y., Liu, J., Zong, C., Boons, G. J., Lin, C., Xia, Y., and Zaia, J. (2014) A Computational Framework for Heparan Sulfate Sequencing Using High-resolution Tandem Mass Spectra. Molecular & cellular proteomics : MCP 13, 2490-2502
+
+### GlycoDigest
+
+Simulates the action of exoglycosidases on released oligosaccharides.
+
+| **Use case** | Planning exoglycosidase digestions to determine glycan structures |
+| **Data** | glycan structures |
+| **Type** | Standalone software and integrated in GlycoBase and UniCarbKB |
+| **Access** | <http://www.glycodigest.org> |
+| **License** | CC |
+| **Status** | stable, continues development |
+| **Funding** | SIB; National eResearch Collaboration Tools and Resources (NeCTAR) Project |
+| **Future plans** | Extend range of enzymes for simulation of activity; budding plan with CAZy team. |
+| **Contact** | Matthew Campbell: <matthew.campbell@mq.edu.au><br>Frederique Lisacek: <frederique.lisacek@isb-sib.ch> |
+
+GlycoDigest is a tool that simulates the action of exoglycosidases on released oligosaccharides. It has been developed to assist glycobiologists design mixtures of exoglycosidases that can be used to guide the precise determination of glycan structures.
+
+## NMR spectroscopy
+
+Predict NMR spectra of glycans and work out structures from them.
 
 ### GODDESS
 
@@ -115,21 +209,9 @@ GRASS stands for Generation, Ranking, and Assignment of Saccharide Structures. I
 
 ![GODDESS+GRASS Logo](../logo/goddess_grass_logo.jpg)
 
-### GlycoDigest
+## 3D structures and glycoproteins
 
-Simulates the action of exoglycosidases on released oligosaccharides.
-
-| **Use case** | Planning exoglycosidase digestions to determine glycan structures |
-| **Data** | glycan structures |
-| **Type** | Standalone software and integrated in GlycoBase and UniCarbKB |
-| **Access** | <http://www.glycodigest.org> |
-| **License** | CC |
-| **Status** | stable, continues development |
-| **Funding** | SIB; National eResearch Collaboration Tools and Resources (NeCTAR) Project |
-| **Future plans** | Extend range of enzymes for simulation of activity; budding plan with CAZy team. |
-| **Contact** | Matthew Campbell: <matthew.campbell@mq.edu.au><br>Frederique Lisacek: <frederique.lisacek@isb-sib.ch> |
-
-GlycoDigest is a tool that simulates the action of exoglycosidases on released oligosaccharides. It has been developed to assist glycobiologists design mixtures of exoglycosidases that can be used to guide the precise determination of glycan structures.
+Build and check 3D models of carbohydrates and glycoproteins, and predict glycosylation sites.
 
 ### 3D structure validation tools (CARP, pdb-care)
 
@@ -196,51 +278,30 @@ References:
 * Gerken et al  (2013) <http://www.jbc.org/content/288/27/19900>
 * Kong et al (2015)    <http://glycob.oxfordjournals.org/content/25/1/55.abstract>
 
-### GlycReSoft  (1)
+## Glycan arrays
 
-Assigns site-specific glycosylation from bottom-up LC-MS data.
+Analyse and compare glycan microarray data.
 
-| **Use case** | Glycomics and glycoproteomics LC-MS data analysis |
-| **Data** | Spectrometry data |
-| **Type** | Stand-alone and Web application |
-| **Access** | <https://github.com/GlycReSoft2> |
-| **License** | Tentatively Apache2, but always free for academic use |
-| **Status** | Available, Under Development |
-| **Funding** | Not specified |
-| **Future plans** | Not specified |
-| **Contact** | Joseph Zaia: <jzaia@bu.edu> |
+### GLAD
 
-GlyReSoft is a modular software tool for assigning site specific glycosylation from bottom-up mass spectrometry data sets.  The tool accepts LC-MS data from any vendor converted into public data formats and contains modules for following tasks:
+Web tool to visualise, analyse and compare glycan microarray data.
 
-  *  Assigning and scoring glycomics LC-MS profiling data.
+| **Use case** | Exploratory analysis of glycan array data |
+| **Data** | None |
+| **Type** | Web-based Software |
+| **Access** | <https://www.glycotoolkit.com/GLAD> |
+| **Source code** | N/A |
+| **License** | CC-BY |
+| **Status** | Stable, version 2.0 |
+| **Developers** | Akul Y. Mehta |
+| **Funding** | NIH |
+| **Contact** | Akul Y. Mehta: <aymehta@bidmc.harvard.edu> <br> Richard D. Cummings <rcummin1@bidmc.harvard.edu> |
 
-  *  Calculating glycopeptide search space size informed by glycomics and proteomics information.
+GLAD (Glycan Array Dashboard) is a web-based tool to visualize, analyze and compare glycan microarray data. The application allows users to load data from multiple microarray experiments and visualize the data using different visualization forms such as heatmaps, correlation maps, force graphs and more. GLAD allows users to view glycan structure alongside the microarray data at any time, provided the glycan names are entered in the CFG linear nomenclature format (modified condensed IUPAC nomenclature) with the input data. The visualizations produced can be saved as vector graphic (SVG) files and can be used for publications.
 
-  *  Assigning and scoring glycan and glycopeptide MS and tandem mass spectra.
+## Programming libraries
 
-  *  Calculating false discovery rates from glycopeptide search spaces constructed using glycomics and proteomics data.
-
-References:
-Maxwell, E., Tan, Y., Tan, Y., Hu, H., Benson, G., Aizikov, K., Conley, S., Staples, G. O., Slysz, G. W., Smith, R. D., and Zaia, J. (2012) GlycReSoft:A Software Package for Automated Recognition of Glycans from LC/MS Data. PLoS ONE 7, e45474
-
-### HS-SEQ (2)
-
-Sequences glycosaminoglycan saccharides from ExD tandem mass spectra.
-
-| **Use case** | Glycosaminoglycan sequencing by mass spectrometry |
-| **Data** | Not specified |
-| **Type** | Stand-alone |
-| **Access** | <https://github.com/hh1985/glycan-pipeline> |
-| **License** | Not specified |
-| **Status** | Not specified |
-| **Funding** | Not specified |
-| **Future plans** | Not specified |
-| **Contact** | Joseph Zaia: <jzaia@bu.edu> |
-
-HS-SEQ is a comprehensive algorithm for sequencing of glycosaminoglycan saccharides from activated electron dissociation (ExD) tandem mass spectra. ExD methods encompass ion electron detachment dissociation (EDD) and negative electron transfer dissociation (nETD).
-
-References:
-Hu, H., Huang, Y., Mao, Y., Yu, X., Xu, Y., Liu, J., Zong, C., Boons, G. J., Lin, C., Xia, Y., and Zaia, J. (2014) A Computational Framework for Heparan Sulfate Sequencing Using High-resolution Tandem Mass Spectra. Molecular & cellular proteomics : MCP 13, 2490-2502
+Work with glycan structures in your own code.
 
 ### GlyPy
 
@@ -282,37 +343,3 @@ The library includes the following functions:
   * Build portable databases of structures, indexed for fast search and retrieval.
 
   * Define new types of substituents and modifications as needed.
-
-### GLAD
-
-Web tool to visualise, analyse and compare glycan microarray data.
-
-| **Use case** | Exploratory analysis of glycan array data |
-| **Data** | None |
-| **Type** | Web-based Software |
-| **Access** | <https://www.glycotoolkit.com/GLAD> |
-| **Source code** | N/A |
-| **License** | CC-BY |
-| **Status** | Stable, version 2.0 |
-| **Developers** | Akul Y. Mehta |
-| **Funding** | NIH |
-| **Contact** | Akul Y. Mehta: <aymehta@bidmc.harvard.edu> <br> Richard D. Cummings <rcummin1@bidmc.harvard.edu> |
-
-GLAD (Glycan Array Dashboard) is a web-based tool to visualize, analyze and compare glycan microarray data. The application allows users to load data from multiple microarray experiments and visualize the data using different visualization forms such as heatmaps, correlation maps, force graphs and more. GLAD allows users to view glycan structure alongside the microarray data at any time, provided the glycan names are entered in the CFG linear nomenclature format (modified condensed IUPAC nomenclature) with the input data. The visualizations produced can be saved as vector graphic (SVG) files and can be used for publications.
-
-### GlycoGlyph
-
-Web tool to draw glycans in SNFG format and name them in CFG linear nomenclature and GlycoCT.
-
-| **Use case** | Drawing and naming glycan structures |
-| **Data** | None |
-| **Type** | Web-based Software |
-| **Access** | <https://www.glycotoolkit.com/GlycoGlyph> |
-| **Source code** | <https://github.com/akulmehta/GlycoGlyphPublic/> |
-| **License** | MIT |
-| **Status** | Stable, version 1.0.1 |
-| **Developers** | Akul Y. Mehta |
-| **Funding** | NIH |
-| **Contact** | Akul Y. Mehta: <aymehta@bidmc.harvard.edu> <br> Richard D. Cummings <rcummin1@bidmc.harvard.edu> |
-
-GlycoGlyph is an open source web-based glycan drawing and naming tool which is completely driven by JavaScript. Glycans can be drawn using a graphical user interface or using names written in CFG linear nomenclature (modified IUPAC condensed linear nomenclature). The structures are drawn as per SNFG specifications with capabilities for size adjustments and can be saved as vector graphic (SVG) files. The tool also produces the CFG name and GlycoCT. The GlycoCT can in-turn be used to retrieve the GlyTouCan accession number directly from the application.

@@ -38,7 +38,9 @@ Every push to the `master` branch is published automatically by GitHub Pages wit
 
 ## Entry template
 
-Copy this into `software/index.md` or `database/index.md`, in the place you want it to appear. Keep the
+Copy this into `software/index.md` or `database/index.md`, under the topic (`##` heading) that fits it best,
+such as "NMR spectroscopy" or "Glycan structures". If none fits, add a new `##` topic with a one-sentence
+introduction, but prefer the existing topics so the pages stay easy to scan. Keep the
 rows that apply and write **Not specified** when you do not know a value, rather than guessing.
 
 ```md
@@ -60,7 +62,8 @@ Longer description, publications and funding (optional).
 ```
 
 Database entries can also use **Search options**, **Data download**, **Coverage** and **Curated** rows (see
-existing entries). The contents list at the top of each page updates itself from the `###` headings.
+existing entries). The contents list at the top of each page updates itself from the `##` topic and `###` entry headings.
+Resources that are no longer online go under **Past resources** at the end of the Databases page.
 
 Do not rename an existing `###` heading unless you have to: its text forms the link (`#anchor`) that other
 sites may use to point at the entry.
