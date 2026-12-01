@@ -227,7 +227,7 @@ Web resource for analysing glycan array data from the Consortium for Functional 
 | **Use case** | Glycan array data analysis |
 | **Data** | Not specified |
 | **Search options** | Not specified |
-| **Access** | <https://glycopattern.emory.edu> |
+| **Access** | No longer available: the web address glycopattern.emory.edu no longer exists (checked 1 December 2026). |
 | **Source code** | Not specified |
 | **License** | Not specified |
 | **Status** | Not specified |
@@ -235,7 +235,7 @@ Web resource for analysing glycan array data from the Consortium for Functional 
 | **Future plans** | Not specified |
 | **Contact** | <sanjay.agravat@emory.edu> |
 
-GlycoPattern is currently in the process of identifying new funding for hosting. It is a web-based bioinformatics resource to
+When this entry was written, GlycoPattern was looking for new funding for hosting. It is a web-based bioinformatics resource to
 support the analysis of glycan array data for the Consortium for Functional Glycomics. This resource includes algorithms and tools to discover structural motifs, a heatmap visualization to compare multiple experiments, hierarchical clustering of Glycan Binding Proteins with respect to their binding motifs and a structural search feature on the experimental data.
 
 ## Past resources

@@ -311,6 +311,7 @@ input:focus-visible {
   }
 
   input {
+    box-sizing: border-box;  // padding and border inside the 100% width, so it fits narrow phones
     width: 100%;
     max-width: 24rem;
     padding: 0.5rem 0.75rem;
@@ -467,7 +468,6 @@ $network-link: #7f8c99;
   max-width: 46rem;
   height: auto;
   margin: 0 auto;
-  font-size: 15px;
 }
 
 .collab-network__link {
