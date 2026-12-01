@@ -220,7 +220,7 @@ Tools for validation of carbohydrate 3D structure data.
 | **Use case** | Checking carbohydrate 3D structures in PDB files |
 | **Data** | PDB-formatted 3D structures (carbohydrates, glycoproteins, protein-carbohydrate complexes) |
 | **Type** | Web application, Integrated in Glycosciences.de |
-| **Access** | <http://www.glycosciences.de/tools> |
+| **Access** | <http://www.glycosciences.de/tools> (could not be reached when checked on 1 December 2026) |
 | **License** | Not specified |
 | **Status** | stable, continues development |
 | **Funding** | Not specified |
@@ -234,7 +234,7 @@ Building of 3D structure models of carbohydrates.
 | **Use case** | 3D modelling of carbohydrates |
 | **Data** | carbohydrate “sequence” (2D-structure) |
 | **Type** | Web application, Integrated in Glycosciences.de |
-| **Access** | <http://www.glycosciences.de/modeling/sweet2> |
+| **Access** | <http://www.glycosciences.de/modeling/sweet2> (could not be reached when checked on 1 December 2026) |
 | **License** | Not specified |
 | **Status** | stable |
 | **Funding** | Not specified |
@@ -248,7 +248,7 @@ In-silico glycosylation of protein 3D structures.
 | **Use case** | 3D modelling of glycoproteins |
 | **Data** | Protein 3D structure (PDB format), carbohydrate “sequence” (2D-structure) |
 | **Type** | Web application, Integrated in Glycosciences.de |
-| **Access** | <http://www.glycosciences.de/modeling/glyprot> |
+| **Access** | <http://www.glycosciences.de/modeling/glyprot> (could not be reached when checked on 1 December 2026) |
 | **License** | Not specified |
 | **Status** | stable |
 | **Funding** | Not specified |
@@ -262,7 +262,7 @@ Predicts isoform-specific sites of mucin-type O-glycosylation in a protein seque
 | **Use case** | O-glycosylation site prediction |
 | **Data** | FASTA format protein sequence (manual or file input) |
 | **Type** | Web application |
-| **Access** | <http://isoglyp.utep.edu> |
+| **Access** | <http://isoglyp.utep.edu> (could not be reached when checked on 1 December 2026) |
 | **License** | none |
 | **Status** | available, under development |
 | **Funding** | NIH (data acquisition and web site 1/2015-11/2018) |
