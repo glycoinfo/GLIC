@@ -30,7 +30,9 @@ For a new software tool or database, please include:
 | Main menu | `_data/navigation.yml` |
 | Meetings, Seminars | `meetings/index.md`, `seminars/index.md` |
 | Requests form page, Wish List page | `wishList/index.md`, `toolsList/index.md` |
-| Board members and mailing list | `aboutus/index.md` |
+| Members on the map, and the board list (About page) | `_data/members.yml` |
+| Mailing list and other About page text | `aboutus/index.md` |
+| Member map outlines (rarely needed) | run `_tools/build_world_map.py` (instructions inside) |
 | Colours, spacing, buttons | `assets/css/style.scss` |
 | Header and footer of every page | `_layouts/default.html` |
 
