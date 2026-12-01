@@ -1,4 +1,6 @@
-# GLIC RDF endpoint
+---
+title: GLIC RDF endpoint
+---
 
 GLIC manages a SPARQL endpoint for glycan-related RDF (linked) data. The data sets loaded into it, their licences and their graph names are listed in the GLIC RDF repository on GitLab.
 

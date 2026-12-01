@@ -1,4 +1,7 @@
-# GLIC Seminar Series
+---
+title: GLIC Seminar Series
+---
+
 The aim of the GLIC seminar series is to introduce and promote software tools and databases to the bioinformatics and (glyco-)biology community. If you want to learn more about GLIC please visit our [home page](../../index.md).
 
 <hr>
@@ -28,7 +31,7 @@ Rene Ranzinger and Akul Mehta
 
 ### Introduction to glycan arrays
 **Presenter**  
-<img src="Rene-Ranzinger.jpg" height="150" > <img src="AkulMehta.jpg" height="150" >  
+<img src="Rene-Ranzinger.jpg" alt="René Ranzinger" height="150" > <img src="AkulMehta.jpg" alt="Akul Mehta" height="150" >  
 Ren&#233; Ranzinger<sup>1</sup>  and Akul Mehta<sup>2</sup>  
 <sup>1</sup>Complex Carbohydrate Research Center  
 University of Georgia  
@@ -52,10 +55,10 @@ This first webinar will start with a short introduction into the webinar series 
 <br/>
 
 ### CarbArrayART for glycan microarray data storage, presentation and reporting
-<img src="C-ART_logo.png" height="130" >
+<img src="C-ART_logo.png" alt="CarbArrayART logo" height="130" >
 
 **Presenter**  
-<img src="yukie-akune.jpg" height="150" >  
+<img src="yukie-akune.jpg" alt="Yukie Akune" height="150" >  
 Yukie Akune  
 Department of Metabolism, Digestion and Reproduction  
 Imperial College London  
@@ -76,10 +79,10 @@ CarbArrayART (Carbohydrate microArray Analysis and Reporting Tool) is a software
 <br/>
 
 ### Using GLAD for exploratory glycan microarray data analysis and visualization
-<img src="logofavicon.png" height="130" >
+<img src="logofavicon.png" alt="GLAD logo" height="130" >
 
 **Presenter**  
-<img src="AkulMehta.jpg" height="150" >  
+<img src="AkulMehta.jpg" alt="Akul Mehta" height="150" >  
 Akul Mehta  
 National Center for Functional Glycomics  
 Harvard Medical School  
@@ -103,7 +106,7 @@ GLAD is a useful tool to explore data from several glycan microarray experiments
 ### Using CarboGrove to guide experimental design and data interpretation
 
 **Presenter**  
-<img src="ZacharyKlamer.jpg" height="150" >  
+<img src="ZacharyKlamer.jpg" alt="Zachary Klamer" height="150" >  
 Zachary Klamer (zachary.klamer@vai.org)  
 Van Andel Research Institute  
 Grand Rapids, MI, USA  
@@ -124,7 +127,7 @@ Lectins and Glycan Binding Proteins are powerful and accessible tools for glycan
 
 ### The Glycan Array Data Repository
 **Presenter**  
-<img src="Rene-Ranzinger.jpg" height="150" >  
+<img src="Rene-Ranzinger.jpg" alt="René Ranzinger" height="150" >  
 Ren&#233; Ranzinger  
 Complex Carbohydrate Research Center  
 University of Georgia  
@@ -146,10 +149,10 @@ The Glycan Array Data Repository is a online database for storing and sharing gl
 <br/>
 
 ### LectinOracle@glycowork: Lectin binding predictions & glycan sequence analysis in Python
-<img src="glycowork_badge_wo_bg.jpg" height="130" >  
+<img src="glycowork_badge_wo_bg.jpg" alt="glycowork logo" height="130" >  
 
 **Presenter**  
-<img src="Jon.jpg" height="150" >  
+<img src="Jon.jpg" alt="Jon Lundstrøm" height="150" >  
 Jon Lundstr&oslash;m  
 Department of Chemistry and Molecular Biology and Wallenberg Centre for Molecular and Translational Medicine  
 University of Gothenburg  

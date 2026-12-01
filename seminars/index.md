@@ -1,4 +1,6 @@
-# GLIC Seminar Series
+---
+title: GLIC Seminar Series
+---
 
 The aim of the GLIC seminar series is to introduce and promote software tools and databases to the bioinformatics and (glyco-)biology community.
 
