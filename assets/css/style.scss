@@ -451,3 +451,86 @@ $map-land: #dfe3e8;    // countries with no members listed
   display: block;
   font-weight: bold;
 }
+
+// Collaboration network on the About page (see _includes/collaboration-network.html).
+// Lines are a mid grey (at least 3:1 against white, the minimum for graphics); the highlighted person's
+// lines turn navy and thicker, and everything else fades, so the change does not rely on colour alone.
+$network-link: #7f8c99;
+
+.collab-network {
+  margin: 1.5rem 0;
+}
+
+.collab-network__svg {
+  display: block;
+  width: 100%;
+  max-width: 46rem;
+  height: auto;
+  margin: 0 auto;
+  font-size: 15px;
+}
+
+.collab-network__link {
+  stroke: $network-link;
+  stroke-width: 1.5;
+  transition: opacity 0.15s, stroke-width 0.15s;
+}
+
+.collab-network__node {
+  cursor: pointer;
+  transition: opacity 0.15s;
+
+  circle {
+    fill: $glic-blue;
+    stroke: #fff;
+    stroke-width: 2;
+  }
+
+  text {
+    fill: $glic-text;
+  }
+}
+
+.collab-network.is-highlighting {
+  .collab-network__link {
+    opacity: 0.12;
+  }
+
+  .collab-network__link.is-active {
+    opacity: 1;
+    stroke: $glic-navy;
+    stroke-width: 3;
+  }
+
+  .collab-network__node {
+    opacity: 0.3;
+  }
+
+  .collab-network__node.is-active {
+    opacity: 1;
+  }
+
+  .collab-network__node.is-current {
+    circle {
+      fill: $glic-navy;
+    }
+
+    text {
+      fill: $glic-navy;
+      font-weight: bold;
+    }
+  }
+}
+
+// Read by screen readers but not shown on screen.
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
