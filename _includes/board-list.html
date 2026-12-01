@@ -1,0 +1,16 @@
+{%- comment -%}
+  The GLIC board, from _data/members.yml (people with "board: chair" or "board: member").
+  Edit that file, not this one, to change who is listed.
+{%- endcomment -%}
+{%- assign chairs = site.data.members | where: "board", "chair" -%}
+{%- assign members = site.data.members | where: "board", "member" -%}
+<ul class="board-list">
+  <li>Chairperson: {% for p in chairs %}{% include member-name.html person=p %}{% unless forloop.last %}; {% endunless %}{% endfor %}</li>
+  <li>Members:
+    <ul>
+      {%- for p in members %}
+      <li>{% include member-name.html person=p %}</li>
+      {%- endfor %}
+    </ul>
+  </li>
+</ul>

@@ -1,0 +1,2 @@
+{%- assign p = include.person -%}
+{%- if p.url -%}<a href="{{ p.url }}">{{ p.name }}</a>{%- else -%}{{ p.name }}{%- endif %} ({{ p.institution }}, {{ site.data.countries[p.country] | default: p.country }})
