@@ -108,7 +108,7 @@ Database of the Glycosciences.de portal. Contains CarbBank structures + PDB carb
 | **Use case** | Looking up carbohydrate structures, 3D data and NMR shifts |
 | **Data** | structure, 3D structure models, pdb data, nmr shifts, species annotation, literature references |
 | **Search options** | structure search, sub-structure search, motif search, n-glycan properties search, literature search, nmr peak search |
-| **Access** | <http://www.glycosciences.de/database> |
+| **Access** | <http://www.glycosciences.de/database> (could not be reached when checked on 1 December 2026) |
 | **Source code** | Not specified |
 | **License** | None |
 | **Status** | stable, maintained |
@@ -140,7 +140,7 @@ Monosaccharide database. Contains monosaccharides + name parsing / encoding rout
 | **Use case** | Looking up monosaccharide properties and residue names |
 | **Data** | monosaccharide properties, residue names |
 | **Search options** | name search, properties search |
-| **Access** | <http://www.monosaccharidedb.org> |
+| **Access** | <http://www.monosaccharidedb.org> (could not be reached when checked on 1 December 2026) |
 | **Source code** | Not specified |
 | **License** | Not specified |
 | **Status** | stable, maintained |
@@ -155,7 +155,7 @@ Database of conformational maps of glycosidic linkages
 | **Use case** | Looking up glycosidic linkage conformations |
 | **Data** | conformational maps derived from MD simulations |
 | **Search options** | disaccharide search |
-| **Access** | <http://www.glycosciences.de/modeling/glycomapsdb> |
+| **Access** | <http://www.glycosciences.de/modeling/glycomapsdb> (could not be reached when checked on 1 December 2026) |
 | **Source code** | Not specified |
 | **License** | Not specified |
 | **Status** | stable |
@@ -227,7 +227,7 @@ Web resource for analysing glycan array data from the Consortium for Functional 
 | **Use case** | Glycan array data analysis |
 | **Data** | Not specified |
 | **Search options** | Not specified |
-| **Access** | <https://glycopattern.emory.edu> |
+| **Access** | No longer available: the web address glycopattern.emory.edu no longer exists (checked 1 December 2026). |
 | **Source code** | Not specified |
 | **License** | Not specified |
 | **Status** | Not specified |
@@ -235,7 +235,7 @@ Web resource for analysing glycan array data from the Consortium for Functional 
 | **Future plans** | Not specified |
 | **Contact** | <sanjay.agravat@emory.edu> |
 
-GlycoPattern is currently in the process of identifying new funding for hosting. It is a web-based bioinformatics resource to
+When this entry was written, GlycoPattern was looking for new funding for hosting. It is a web-based bioinformatics resource to
 support the analysis of glycan array data for the Consortium for Functional Glycomics. This resource includes algorithms and tools to discover structural motifs, a heatmap visualization to compare multiple experiments, hierarchical clustering of Glycan Binding Proteins with respect to their binding motifs and a structural search feature on the experimental data.
 
 ## Past resources
