@@ -53,7 +53,8 @@ $border-color: $glic-border;
 // Navy on the white page, white on the blue header.
 a:focus-visible,
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+.collab-network__node:focus-visible {
   outline: 3px solid $glic-navy;
   outline-offset: 2px;
 }
@@ -520,17 +521,4 @@ $network-link: #7f8c99;
       font-weight: bold;
     }
   }
-}
-
-// Read by screen readers but not shown on screen.
-.visually-hidden {
-  position: absolute !important;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }
