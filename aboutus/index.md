@@ -13,6 +13,10 @@ The Glycoinformatics Consortium (GLIC) is a community of glycoscientists and gly
 
 {% include member-map.html people=site.data.members caption="Where GLIC members are based, including the board members listed above." %}
 
+## Collaboration network
+
+{% include collaboration-network.html people=site.data.members groups=site.data.collaborations %}
+
 ## Mailing list
 
 Those interested in joining can first sign up to the mailing list at

@@ -1,6 +1,7 @@
 # GLIC members. Everyone in this file is shown on the member map on the About page; people with a
 # "board" value are also listed under "Board members".
 #
+# id:          short unique name in lower case (usually the family name), used by _data/collaborations.yml
 # name:        as it should appear on the website
 # url:         personal or ORCID page (optional)
 # institution: full official English name, no abbreviations; shown after the name and in the map's pop-up
@@ -9,37 +10,43 @@
 #
 # The order here is the order on the page.
 
-- name: Rene Ranzinger
+- id: ranzinger
+  name: Rene Ranzinger
   url: https://ccrc.uga.edu/team/rene-ranzinger/
   institution: University of Georgia
   country: US
   board: chair
 
-- name: Kiyoko F. Aoki-Kinoshita
+- id: aoki-kinoshita
+  name: Kiyoko F. Aoki-Kinoshita
   url: https://orcid.org/0000-0002-6662-8015
   institution: Soka University
   country: JP
   board: member
 
-- name: Issaku Yamada
+- id: yamada
+  name: Issaku Yamada
   url: https://orcid.org/0000-0001-9504-189X
   institution: The Noguchi Institute
   country: JP
   board: member
 
-- name: Thomas Lütteke
+- id: lutteke
+  name: Thomas Lütteke
   url: https://orcid.org/0000-0002-7140-9933
   institution: Justus Liebig University Giessen
   country: DE
   board: member
 
-- name: Philip V. Toukach
+- id: toukach
+  name: Philip V. Toukach
   url: https://orcid.org/0000-0001-9887-8919
   institution: N.D. Zelinsky Institute of Organic Chemistry
   country: RU
   board: member
 
-- name: Konstantinos Flevaris
+- id: flevaris
+  name: Konstantinos Flevaris
   url: https://orcid.org/0000-0003-0743-7785
   institution: Imperial College London
   country: GB

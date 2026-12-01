@@ -1,0 +1,143 @@
+{%- comment -%}
+  Network of which GLIC members work with each other. Use it with:
+    {% include collaboration-network.html people=site.data.members groups=site.data.collaborations %}
+  "people" is a list from _data/members.yml (needs id and name); "groups" is _data/collaborations.yml,
+  where each group lists the ids of members who all work with each other.
+
+  The script draws the diagram: everyone with at least one collaborator on a circle, in the order of
+  members.yml, with a line between each pair who work together. Hovering over or tapping a name
+  highlights that person's collaborators.
+  The diagram is hidden from screen readers. They read the "who works with whom" list instead, which is
+  built here when the site is built and is hidden from view.
+  Colours: assets/css/style.scss ("Collaboration network").
+{%- endcomment -%}
+<figure class="collab-network">
+  <div class="collab-network__chart" aria-hidden="true"></div>
+  <script type="application/json" class="collab-network__people">{{ include.people | jsonify }}</script>
+  <script type="application/json" class="collab-network__groups">{{ include.groups | jsonify }}</script>
+</figure>
+<ul class="collab-network__list visually-hidden">
+  {%- for p in include.people %}
+    {%- assign linked = "" | split: "" -%}
+    {%- for g in include.groups -%}
+      {%- if g.members contains p.id %}{% assign linked = linked | concat: g.members %}{% endif -%}
+    {%- endfor -%}
+    {%- assign names = "" | split: "" -%}
+    {%- for q in include.people -%}
+      {%- if q.id != p.id and linked contains q.id %}{% assign one = q.name | split: "|" %}{% assign names = names | concat: one %}{% endif -%}
+    {%- endfor -%}
+    {%- if names.size > 0 %}
+  <li>{{ p.name }} ({{ p.institution }}, {{ site.data.countries[p.country] | default: p.country }}) works with {{ names | array_to_sentence_string }}.</li>
+    {%- endif -%}
+  {%- endfor %}
+</ul>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var figure = document.querySelector("figure.collab-network");
+    if (!figure) return;
+    var people = JSON.parse(figure.querySelector(".collab-network__people").textContent);
+    var groups = JSON.parse(figure.querySelector(".collab-network__groups").textContent) || [];
+    var svgNS = "http://www.w3.org/2000/svg";
+
+    // Every pair inside a group is one link; a pair listed in several groups is drawn once.
+    var known = {};
+    people.forEach(function (p) { if (p.id) known[p.id] = p; });
+    var links = {};
+    var neighbours = {};
+    groups.forEach(function (group) {
+      var ids = (group.members || []).filter(function (id) {
+        if (!known[id]) console.warn("collaborations.yml: no member with id '" + id + "' in members.yml");
+        return known[id];
+      });
+      ids.forEach(function (a, i) {
+        ids.slice(i + 1).forEach(function (b) {
+          if (a === b) return;
+          links[[a, b].sort().join("|")] = [a, b];
+          (neighbours[a] = neighbours[a] || {})[b] = true;
+          (neighbours[b] = neighbours[b] || {})[a] = true;
+        });
+      });
+    });
+    var nodes = people.filter(function (p) { return p.id && neighbours[p.id]; });
+    if (!nodes.length) return;
+
+    // Circle layout, starting at the top and going clockwise. Names sit outside the circle, so the
+    // drawing is wider than it is tall to leave room for them on the left and right.
+    var radius = Math.max(120, nodes.length * 12);
+    var width = 2 * radius + 420;
+    var height = 2 * radius + 80;
+    var cx = width / 2;
+    var cy = height / 2;
+    var at = {};
+    nodes.forEach(function (p, i) {
+      var angle = -Math.PI / 2 + (2 * Math.PI * i) / nodes.length;
+      at[p.id] = { x: cx + radius * Math.cos(angle), y: cy + radius * Math.sin(angle), cos: Math.cos(angle), sin: Math.sin(angle) };
+    });
+
+    function el(name, attrs) {
+      var node = document.createElementNS(svgNS, name);
+      Object.keys(attrs).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+      return node;
+    }
+
+    var svg = el("svg", { viewBox: "0 0 " + width + " " + height, class: "collab-network__svg", focusable: "false" });
+    var lineLayer = el("g", {});
+    var nodeLayer = el("g", {});
+    svg.append(lineLayer, nodeLayer);
+
+    Object.keys(links).forEach(function (key) {
+      var a = at[links[key][0]], b = at[links[key][1]];
+      var line = el("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: "collab-network__link" });
+      line.dataset.a = links[key][0];
+      line.dataset.b = links[key][1];
+      lineLayer.appendChild(line);
+    });
+
+    nodes.forEach(function (p) {
+      var pos = at[p.id];
+      var g = el("g", { class: "collab-network__node" });
+      g.dataset.id = p.id;
+      g.appendChild(el("circle", { cx: pos.x, cy: pos.y, r: 7 }));
+      var gap = 14;
+      var label = el("text", { x: pos.x + gap * pos.cos, y: pos.y + gap * pos.sin, "dominant-baseline": "middle" });
+      if (Math.abs(pos.cos) < 0.2) {
+        label.setAttribute("text-anchor", "middle");
+        label.setAttribute("y", pos.y + (pos.sin < 0 ? -18 : 20));
+      } else {
+        label.setAttribute("text-anchor", pos.cos > 0 ? "start" : "end");
+      }
+      label.textContent = p.name;
+      g.appendChild(label);
+      nodeLayer.appendChild(g);
+    });
+    figure.querySelector(".collab-network__chart").appendChild(svg);
+
+    function highlight(id) {
+      var near = neighbours[id] || {};
+      figure.classList.add("is-highlighting");
+      svg.querySelectorAll(".collab-network__link").forEach(function (line) {
+        line.classList.toggle("is-active", line.dataset.a === id || line.dataset.b === id);
+      });
+      svg.querySelectorAll(".collab-network__node").forEach(function (node) {
+        node.classList.toggle("is-active", node.dataset.id === id || Boolean(near[node.dataset.id]));
+        node.classList.toggle("is-current", node.dataset.id === id);
+      });
+    }
+
+    function clear() {
+      figure.classList.remove("is-highlighting");
+      figure.querySelectorAll(".is-active, .is-current").forEach(function (n) { n.classList.remove("is-active", "is-current"); });
+    }
+
+    svg.querySelectorAll(".collab-network__node").forEach(function (node) {
+      node.addEventListener("pointerenter", function () { highlight(node.dataset.id); });
+      node.addEventListener("pointerdown", function () { highlight(node.dataset.id); });
+      // On touch screens the highlight stays until the next tap elsewhere.
+      node.addEventListener("pointerleave", function (e) { if (e.pointerType !== "touch") clear(); });
+    });
+    figure.addEventListener("pointerdown", function (e) {
+      if (!e.target.closest || !e.target.closest(".collab-network__node")) clear();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") clear(); });
+  });
+</script>
