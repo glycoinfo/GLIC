@@ -1,0 +1,9 @@
+# Who works with whom, shown as the collaboration network on the About page.
+#
+# Each entry is a group of members who all work with each other. Two people who work together are a
+# group of two. Use the ids from _data/members.yml. A pair that appears in more than one group is drawn
+# once.
+
+- members: [ranzinger, aoki-kinoshita, yamada, lutteke, toukach]
+
+- members: [aoki-kinoshita, flevaris]
