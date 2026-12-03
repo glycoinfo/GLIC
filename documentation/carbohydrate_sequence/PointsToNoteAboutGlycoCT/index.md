@@ -1,4 +1,6 @@
-# Points to note about GlycoCT
+---
+title: Points to note about GlycoCT
+---
 
 1. <a href="#1-underdetermined-capping-unit">Underdetermined capping unit</a>
 2. <a href="#2-selection-of-residues-connecting-ambiguous-antenna-residues">Selection of residues connecting ambiguous antenna residues</a>

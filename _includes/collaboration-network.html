@@ -5,15 +5,15 @@
   where each group lists the ids of members who all work with each other.
 
   The script draws the diagram: everyone with at least one collaborator on a circle, in the order of
-  members.yml, with a line between each pair who work together. Hovering over or tapping a name
-  highlights that person's collaborators.
-  The diagram is hidden from screen readers. They read the "who works with whom" list instead, which is
-  built here when the site is built. The script hides the list from view (screen readers still read it),
-  so visitors without JavaScript see the list in place of the diagram.
+  members.yml, with a line between each pair who work together. Hovering over, tapping or tabbing to a
+  name highlights that person's collaborators. Each name is read out by screen readers with the
+  person's institution and collaborators.
+  The "who works with whom" list is built here when the site is built. The script hides it, so only
+  visitors without JavaScript see it, in place of the diagram.
   Colours: assets/css/style.scss ("Collaboration network").
 {%- endcomment -%}
 <figure class="collab-network">
-  <div class="collab-network__chart" aria-hidden="true"></div>
+  <div class="collab-network__chart"></div>
   <script type="application/json" class="collab-network__people">{{ include.people | jsonify }}</script>
   <script type="application/json" class="collab-network__groups">{{ include.groups | jsonify }}</script>
 </figure>
@@ -62,7 +62,17 @@
     var nodes = people.filter(function (p) { return p.id && neighbours[p.id]; });
     if (!nodes.length) return;
     var list = document.querySelector(".collab-network__list");
-    if (list) list.classList.add("visually-hidden");
+    if (list) list.hidden = true;
+
+    // "A", "A and B", "A, B, and C" (the same wording as the list built by Liquid above).
+    function sentence(items) {
+      if (items.length < 3) return items.join(" and ");
+      return items.slice(0, -1).join(", ") + ", and " + items[items.length - 1];
+    }
+    function describe(p) {
+      var others = nodes.filter(function (q) { return neighbours[p.id][q.id]; }).map(function (q) { return q.name; });
+      return p.name + (p.institution ? ", " + p.institution : "") + ": works with " + sentence(others);
+    }
 
     function el(name, attrs) {
       var node = document.createElementNS(svgNS, name);
@@ -81,9 +91,9 @@
       var fontSize = narrow ? 13 : 15;
       var lineHeight = Math.round(fontSize * 1.25);
       var gap = 12;
-      var svg = el("svg", { class: "collab-network__svg", focusable: "false" });
+      var svg = el("svg", { class: "collab-network__svg", role: "group", "aria-label": "Collaboration network" });
       svg.style.fontSize = fontSize + "px";
-      var lineLayer = el("g", {});
+      var lineLayer = el("g", { "aria-hidden": "true" });
       var nodeLayer = el("g", {});
       svg.append(lineLayer, nodeLayer);
       chart.appendChild(svg);
@@ -94,7 +104,7 @@
         var angle = -Math.PI / 2 + (2 * Math.PI * i) / nodes.length;
         var split = p.name.lastIndexOf(" ");
         var lines = narrow && split > 0 ? [p.name.slice(0, split), p.name.slice(split + 1)] : [p.name];
-        var g = el("g", { class: "collab-network__node" });
+        var g = el("g", { class: "collab-network__node", tabindex: 0, role: "img", "aria-label": describe(p) });
         g.dataset.id = p.id;
         var circle = el("circle", { r: 7 });
         var text = el("text", {});
@@ -156,6 +166,8 @@
         node.addEventListener("pointerdown", function () { highlight(node.dataset.id); });
         // On touch screens the highlight stays until the next tap elsewhere.
         node.addEventListener("pointerleave", function (e) { if (e.pointerType !== "touch") clear(); });
+        node.addEventListener("focus", function () { highlight(node.dataset.id); });
+        node.addEventListener("blur", clear);
       });
     }
 

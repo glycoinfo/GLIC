@@ -1,4 +1,7 @@
-# GLIC Seminar Series
+---
+title: GLIC Seminar Series
+---
+
 The aim of the GLIC seminar series is to introduce and promote software tools and databases to the bioinformatics and (glyco-)biology community. If you want to learn more about GLIC please visit our [home page](../../index.md).
 
 <hr>
@@ -16,7 +19,7 @@ Rene Ranzinger and Akul Mehta
 | 02/06/2023 | Ren&#233; Ranzinger and Akul Mehta | [Introduction to glycan arrays](#introduction-to-glycan-arrays) | [Slides](20230206_Introduction_To_Glycan_Arrays.pdf) <br/> [YouTube](https://www.youtube.com/watch?v=2r6qrnNzpRA) |
 | 02/13/2023 | Yukie Akune | [CarbArrayART for glycan microarray data storage, presentation and reporting](#carbarrayart-for-glycan-microarray-data-storage-presentation-and-reporting) | [Slides](20230213_CarbArrayART.pdf) <br/> [Software](https://glycosciences.med.ic.ac.uk/carbarrayart.html) (could not be reached on 1 December 2026) <br/> [YouTube](https://www.youtube.com/watch?v=rrlj28bAF5Y) |
 | 02/27/2023 | Akul Mehta | [Using GLAD for exploratory glycan microarray data analysis and visualization](#using-glad-for-exploratory-glycan-microarray-data-analysis-and-visualization) |[Slides](20230227_GLAD_Introduction.pdf) <br/> [Files](demo-files/GLAD%20Demo%20files.zip) <br/> [Software](https://glycotoolkit.com/GLAD/) <br/> [YouTube](https://www.youtube.com/watch?v=Oh5j-X5kQa4) |
-| 03/06/2023 | Zachary Klamer | [Using CarboGrove to guide experimental design and data interpretation](#using-carbogrove-to-guide-experimental-design-and-data-interpretation) |[Slides](20230306_CarboGrove.pdf) <br/> [Software](https://carbogrove.org/) (could not be reached on 1 December 2026) <br/> [YouTube](https://www.youtube.com/watch?v=50jk_OCcER4) |
+| 03/06/2023 | Zachary Klamer | [Using CarboGrove to guide experimental design and data interpretation](#using-carbogrove-to-guide-experimental-design-and-data-interpretation) |[Slides](20230306_CarboGrove.pdf) <br/> [Software](https://carbogrove.org/) <br/> [YouTube](https://www.youtube.com/watch?v=50jk_OCcER4) |
 | 03/20/2023 | Ren&#233; Ranzinger | [The Glycan Array Data Repository](#the-glycan-array-data-repository) | [Slides](20230320_The_Glycan_Array_Data_Repository.pdf) <br/> [Database](https://glygen.ccrc.uga.edu/ggarray/) <br/> [YouTube](https://www.youtube.com/watch?v=iVvnNese3TQ) |
 | 03/27/2023 | Jon Lundstr&oslash;m | [LectinOracle@glycowork: Lectin binding predictions & glycan sequence analysis in Python](#lectinoracleglycowork-lectin-binding-predictions--glycan-sequence-analysis-in-python) | [Slides](20230327_LeOr_glycowork.pdf) <br/> [Files](https://drive.google.com/drive/folders/1Ro_0VMC-uzEOimJbP9O785aCY3Qk36yS?usp=sharing) <br/> [Software](https://bojarlab.github.io/glycowork/) <br/> [YouTube](https://www.youtube.com/watch?v=N3OfwD5fksA) |
 
@@ -28,7 +31,7 @@ Rene Ranzinger and Akul Mehta
 
 ### Introduction to glycan arrays
 **Presenter**  
-<img src="Rene-Ranzinger.jpg" height="150" > <img src="AkulMehta.jpg" height="150" >  
+<img src="Rene-Ranzinger.jpg" alt="René Ranzinger" height="150" > <img src="AkulMehta.jpg" alt="Akul Mehta" height="150" >  
 Ren&#233; Ranzinger<sup>1</sup>  and Akul Mehta<sup>2</sup>  
 <sup>1</sup>Complex Carbohydrate Research Center  
 University of Georgia  
@@ -52,10 +55,10 @@ This first webinar will start with a short introduction into the webinar series 
 <br/>
 
 ### CarbArrayART for glycan microarray data storage, presentation and reporting
-<img src="C-ART_logo.png" height="130" >
+<img src="C-ART_logo.png" alt="CarbArrayART logo" height="130" >
 
 **Presenter**  
-<img src="yukie-akune.jpg" height="150" >  
+<img src="yukie-akune.jpg" alt="Yukie Akune" height="150" >  
 Yukie Akune  
 Department of Metabolism, Digestion and Reproduction  
 Imperial College London  
@@ -76,10 +79,10 @@ CarbArrayART (Carbohydrate microArray Analysis and Reporting Tool) is a software
 <br/>
 
 ### Using GLAD for exploratory glycan microarray data analysis and visualization
-<img src="logofavicon.png" height="130" >
+<img src="logofavicon.png" alt="GLAD logo" height="130" >
 
 **Presenter**  
-<img src="AkulMehta.jpg" height="150" >  
+<img src="AkulMehta.jpg" alt="Akul Mehta" height="150" >  
 Akul Mehta  
 National Center for Functional Glycomics  
 Harvard Medical School  
@@ -101,9 +104,10 @@ GLAD is a useful tool to explore data from several glycan microarray experiments
 <br/>
 
 ### Using CarboGrove to guide experimental design and data interpretation
+<img src="https://carbogrove.org/Logo.png" alt="CarboGrove logo" height="130" >  
 
 **Presenter**  
-<img src="ZacharyKlamer.jpg" height="150" >  
+<img src="ZacharyKlamer.jpg" alt="Zachary Klamer" height="150" >  
 Zachary Klamer (zachary.klamer@vai.org)  
 Van Andel Research Institute  
 Grand Rapids, MI, USA  
@@ -116,7 +120,7 @@ Lectins and Glycan Binding Proteins are powerful and accessible tools for glycan
 
 **Material**  
 * [Slides](20230306_CarboGrove.pdf)
-* [CarboGrove webpage](https://carbogrove.org/) (could not be reached when checked on 1 December 2026)
+* [CarboGrove webpage](https://carbogrove.org/) 
 * [YouTube Recording](https://www.youtube.com/watch?v=50jk_OCcER4)
 <br/>
 
@@ -124,7 +128,7 @@ Lectins and Glycan Binding Proteins are powerful and accessible tools for glycan
 
 ### The Glycan Array Data Repository
 **Presenter**  
-<img src="Rene-Ranzinger.jpg" height="150" >  
+<img src="Rene-Ranzinger.jpg" alt="René Ranzinger" height="150" >  
 Ren&#233; Ranzinger  
 Complex Carbohydrate Research Center  
 University of Georgia  
@@ -146,10 +150,10 @@ The Glycan Array Data Repository is a online database for storing and sharing gl
 <br/>
 
 ### LectinOracle@glycowork: Lectin binding predictions & glycan sequence analysis in Python
-<img src="glycowork_badge_wo_bg.jpg" height="130" >  
+<img src="glycowork_badge_wo_bg.jpg" alt="glycowork logo" height="130" >  
 
 **Presenter**  
-<img src="Jon.jpg" height="150" >  
+<img src="Jon.jpg" alt="Jon Lundstrøm" height="150" >  
 Jon Lundstr&oslash;m  
 Department of Chemistry and Molecular Biology and Wallenberg Centre for Molecular and Translational Medicine  
 University of Gothenburg  

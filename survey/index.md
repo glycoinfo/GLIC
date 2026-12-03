@@ -1,4 +1,6 @@
-# Glycoscience Survey
+---
+title: Glycoscience Survey
+---
 
 ## GlyCosmos portal
 
