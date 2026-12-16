@@ -17,11 +17,11 @@ The Glycoinformatics Consortium (GLIC) is a community of glycoscientists and gly
 
 {% include collaboration-network.html people=site.data.members groups=site.data.collaborations %}
 
-## Mailing list
+## Stay in touch
 
-Those interested in joining can first sign up to the mailing list, which is also the best way to contact GLIC.
+Those interested in joining can first sign up to the mailing list, which is also the best way to contact GLIC. News is also shared on LinkedIn.
 
-[Join the GLIC mailing list](https://groups.google.com/g/glycoinformatics-consortium-glic){: .button}
+[Join the GLIC mailing list](https://groups.google.com/g/glycoinformatics-consortium-glic){: .button} [Follow GLIC on LinkedIn](https://www.linkedin.com/company/glycoinformatics-consortium-glic/){: .button .button--secondary}
 
 ## Get involved
 
