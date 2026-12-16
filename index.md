@@ -7,6 +7,8 @@ GLIC brings together software, databases, technical knowledge and community expe
 
 GLIC is a community, not a service provider: most of the software and databases listed here are developed and maintained by their own teams, many of them GLIC members.
 
+GLIC works closely with the [GlySpace Alliance](https://www.glyspace.org/).
+
 [Explore software](software/index.md){: .button} [Join the GLIC mailing list](https://groups.google.com/g/glycoinformatics-consortium-glic){: .button .button--secondary}
 
 <div class="pathways" markdown="1">
@@ -20,7 +22,7 @@ Find computational resources for analysing, modelling and visualising glycoscien
 * [Software](software/index.md)
 * [Databases](database/index.md)
 * [GLIC RDF endpoint](rdf/index.md)
-* [GLYCOMICS@Expasy](https://glycoproteome.expasy.org/glycomics-expasy/), a wider catalogue of glycoscience resources
+* [GlySpace Alliance](https://www.glyspace.org/), closely affiliated with GLIC
 
 </section>
 

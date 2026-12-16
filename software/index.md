@@ -1,9 +1,10 @@
+---
+external_links_new_tab: true  # open links to external resources in a new tab (see _layouts/default.html)
+---
 ## Software Tools
 {:.no_toc}
 
-GLIC lists software and databases contributed by its community, grouped by topic. For a wider catalogue of glycoscience resources, see [GLYCOMICS@Expasy](https://glycoproteome.expasy.org/glycomics-expasy/) from the SIB Swiss Institute of Bioinformatics.
-
-Details such as status, license and future plans were recorded when each entry was added and may have changed since. GLIC has not recently re-checked them, so please confirm them on each resource's own website.
+This list brings together software tools developed by GLIC members and partners, grouped by topic. For a central point of contact, see the [GlySpace Alliance](https://www.glyspace.org/), which is closely affiliated with GLIC.
 
 To suggest a new resource or a correction, see [how to contribute](https://github.com/glycoinfo/GLIC/blob/master/CONTRIBUTING.md) or write to the [GLIC mailing list](https://groups.google.com/g/glycoinformatics-consortium-glic).
 
@@ -41,8 +42,8 @@ Draws glycans and glycoconjugates, and exports them as SNFG images, text notatio
 | **Use case** | Drawing glycan structures and converting between notations |
 | **Data** | carbohydrate notations, graphical user input, molecular structure and geometry |
 | **Type** | web application |
-| **Access** | <http://csdb.glycoscience.ru/snfgedit/snfgedit.html> |
-| **Documentation** | <http://csdb.glycoscience.ru/help/usage.html#snfgedit> |
+| **Access** | <https://csdb.glycoscience.ru/snfgedit/snfgedit.html> |
+| **Documentation** | <https://csdb.glycoscience.ru/help/usage.html#snfgedit> |
 | **License** | none (free) |
 | **Status** | stable |
 | **Reference** | DOI: [10.1021/acs.jcim.1c00917](https://doi.org/10.1021/acs.jcim.1c00917) |
@@ -176,8 +177,8 @@ Simulates 1H and 13C NMR spectra of carbohydrate-containing molecules.
 | **Use case** | Predicting NMR spectra of glycans, glycopolymers and glycoconjugates |
 | **Data** | NMR, structures |
 | **Type** | web application |
-| **Access** | <http://csdb.glycoscience.ru/goddess.html> |
-| **Documentation** | <http://csdb.glycoscience.ru/help/nmr.html> |
+| **Access** | <https://csdb.glycoscience.ru/goddess.html> |
+| **Documentation** | <https://csdb.glycoscience.ru/help/nmr.html> |
 | **License** | none (free) |
 | **Status** | stable, continues development |
 | **Reference** | DOIs: [10.1021/ci500267u](https://doi.org/10.1021/ci500267u), [10.1021/acs.analchem.5b01413](https://doi.org/10.1021/acs.analchem.5b01413), [10.1021/acs.jcim.6b00083](https://doi.org/10.1021/acs.jcim.6b00083) |
@@ -196,8 +197,8 @@ Suggests and ranks carbohydrate structures that match an unassigned 13C NMR spec
 | **Use case** | NMR-based structure elucidation of glycans |
 | **Data** | NMR, structures |
 | **Type** | web application |
-| **Access** | <http://csdb.glycoscience.ru/grass.html> |
-| **Documentation** | <http://csdb.glycoscience.ru/help/nmr.html#grass> |
+| **Access** | <https://csdb.glycoscience.ru/grass.html> |
+| **Documentation** | <https://csdb.glycoscience.ru/help/nmr.html#grass> |
 | **License** | none (free) |
 | **Status** | stable, continues development |
 | **Reference** | DOI: [10.1093/bioinformatics/btx696](https://doi.org/10.1093/bioinformatics/btx696) |
