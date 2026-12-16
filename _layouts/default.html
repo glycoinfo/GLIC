@@ -20,7 +20,8 @@
       - the <nav class="site-nav"> block in the header, built from _data/navigation.yml;
       - a compact header (page-header--compact) on every page except the homepage;
       - the GLIC logo (links to the homepage) and a favicon;
-      - a short description of GLIC and contact links in the footer.
+      - a short description of GLIC and contact links in the footer;
+      - on pages with external_links_new_tab: true, links starting with http open in a new tab.
     {% endcomment %}
     {%- assign is_home = false -%}
     {%- if page.url == "/" or page.url == "/index.html" -%}{%- assign is_home = true -%}{%- endif %}
@@ -53,7 +54,11 @@
     </header>
 
     <main id="content" class="main-content" role="main">
+      {%- if page.external_links_new_tab %}
+      {{ content | replace: '<a href="http', '<a target="_blank" rel="noopener" href="http' }}
+      {%- else %}
       {{ content }}
+      {%- endif %}
 
       <footer class="site-footer">
         <p class="site-footer-about">GLIC, the Glycoinformatics Consortium, connects glycoscientists and glycoinformaticians through computational resources and community activities.</p>

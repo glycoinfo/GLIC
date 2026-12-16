@@ -17,6 +17,7 @@ For a new software tool or database, please include:
 - a one- or two-sentence description written for someone who has not used it;
 - its main use case and the data it handles (for example MS, NMR, glycan structures, glycan arrays);
 - a documentation or source-code link, if there is one;
+- the DOI of the paper to cite for it, if there is one;
 - a contact person or address;
 - your relationship to the resource (for example developer, user), if any.
 
@@ -57,6 +58,7 @@ One sentence saying what the resource does.
 | **Access** | <https://example.org> |
 | **Source code** | <https://github.com/example/example> |
 | **Documentation** | <https://example.org/docs> |
+| **Reference** | DOI: [10.xxxx/xxxxx](https://doi.org/10.xxxx/xxxxx) |
 | **License** | e.g. MIT, CC-BY-4.0, or Not specified |
 | **Status** | e.g. stable, under development |
 | **Contact** | Name: <name@example.org> |
@@ -91,14 +93,3 @@ A light review every few months keeps the site trustworthy. Suggested checklist:
 - [ ] RDF page: the endpoint still answers a query; update the date in the "Availability" line.
 - [ ] Requests form and Wish List spreadsheet still load, also on a phone.
 - [ ] Software and Databases: "Access" links still work; report broken ones to the entry's contact.
-
-## Previewing the site on your computer (optional)
-
-Not needed for small text changes. With Ruby installed, create a file called `Gemfile` (not committed) containing:
-
-```ruby
-source "https://rubygems.org"
-gem "github-pages", group: :jekyll_plugins
-```
-
-then run `bundle install` once and `bundle exec jekyll serve`, and open <http://localhost:4000>.
