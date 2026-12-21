@@ -1,9 +1,10 @@
+---
+external_links_new_tab: true  # open links to external resources in a new tab (see _layouts/default.html)
+---
 ## Database Resources
 {:.no_toc}
 
-GLIC lists software and databases contributed by its community, grouped by topic. For a wider catalogue of glycoscience resources, see [GLYCOMICS@Expasy](https://glycoproteome.expasy.org/glycomics-expasy/) from the SIB Swiss Institute of Bioinformatics.
-
-Details such as status, license and future plans were recorded when each entry was added and may have changed since. GLIC has not recently re-checked them, so please confirm them on each resource's own website.
+This list brings together database resources developed by GLIC members and partners, grouped by topic. For a central point of contact, see the [GlySpace Alliance](https://www.glyspace.org/), which is closely affiliated with GLIC.
 
 To suggest a new resource or a correction, see [how to contribute](https://github.com/glycoinfo/GLIC/blob/master/CONTRIBUTING.md) or write to the [GLIC mailing list](https://groups.google.com/g/glycoinformatics-consortium-glic).
 
@@ -87,15 +88,15 @@ Curated database of natural carbohydrate structures, mainly from microorganisms,
 | **Use case** | Looking up published carbohydrate structures and their NMR spectra |
 | **Data** | structures, assigned NMR spectra, taxon annotations, bibliographic annatations, databases references, conformations, GT activity, supplementary data |
 | **Search options** | structure search, sub-structure search, composition search, taxon search, bibliography search, NMR signal search, id search |
-| **Access** | <http://csdb.glycoscience.ru> |
+| **Access** | <https://csdb.glycoscience.ru> |
 | **Data download** | RDF feed, flat dumps, SQL (see DOI 10.1038/s41597-022-01186-9) |
 | **Source code** | no |
 | **License** | None (free) |
 | **Status** | stable, maintained, updated annually |
-| **Coverage** | aims to be complete for glycans of bacteria, archaea, protista, fungi up to now; for plants up to 2001. Current coverage overview: <http://csdb.glycoscience.ru/database/core/covstats.html> |
+| **Coverage** | aims to be complete for glycans of bacteria, archaea, protista, fungi up to now; for plants up to 2001. Current coverage overview: <https://csdb.glycoscience.ru/database/core/covstats.html> |
 | **Curated** | yes |
 | **Funding** | Russian Foundation for Basic Research, Russian Science Foundation, Deutches Krebbsforschungszentrum |
-| **Future plans** | see papers (<http://csdb.glycoscience.ru/help/credits.html#refs>) |
+| **Future plans** | see papers (<https://csdb.glycoscience.ru/help/credits.html#refs>) |
 | **Contact** | Phyl Toukach: <netbox@toukach.ru> |
 
 The Carbohydrate Structure Database (CSDB) stores structural, bibliographic, taxonomic, NMR spectroscopic, and other data on natural carbohydrates and their derivatives published in the scientific literature. The CSDB project was launched in 2005 for bacterial saccharides (as BCSDB). The database focuses mainly on glycans, glycopolymers, and glycoconjugates of microorganisms. It provides close-to-complete coverage on prokaryotes, fungi, and protista, and partial (up to 2001) coverage on plants. CSDB is regularly updated via manual expert annotation of original publications. Both newly annotated data and data imported from other databases are manually curated. The CSDB data are exportable in many formats, including GlycoRDF. CSDB providesserves as platform for glycoinformatic services. They include SNFG-compatible graphic structure editor with live update of multiple notations and simulated atomic coordinates, accurate simulation of 1H, 13C and 2D NMR spectra of saccharides, NMR-based structure prediction, glycome-based taxon clustering, prediction of molecular geometry of oligosaccharides, and other. The CSDB portal hosts additional databases for glycosyltransferases with confirmed activity, glycan conformation maps, aglycons, monomers, glycoepitopes, etc.
